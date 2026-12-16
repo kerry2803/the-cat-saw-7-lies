@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cat Saw 7 Lies — 200 Cozy Rooms</title>
+<meta name="description" content="Spot the difference in 200 cozy code-drawn rooms. Miso the witness cat stares at a lie — you catch all 5, 7, 10 or 12.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title-block">
+    <h1>The Cat Saw <span class="accent">7 Lies</span></h1>
+    <p class="subtitle">200 cozy rooms · up to 2,400 lies · catch 5 / 7 / 10 / 12 per room</p>
+  </div>
+  <div class="counter-pill" aria-live="polite">
+    <span class="counter-label">LIES FOUND</span>
+    <span class="counter-value" id="counter">0 / 7</span>
+  </div>
+  <div class="room-block">
+    <div class="room-name" id="roomName">Kitchen · Room 1 of 200</div>
+    <div class="room-sub" id="roomSub">Relax mode — no clock, just Miso</div>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <section class="panel-wrap">
+    <div class="panel-label"><span class="dot dot-room"></span>THE ROOM</div>
+    <canvas id="panelLeft" width="560" height="420" tabindex="0" aria-label="Original room. Click a difference here or on the copy."></canvas>
+  </section>
+
+  <aside class="cat-column">
+    <canvas id="catCanvas" width="104" height="118" aria-hidden="true"></canvas>
+    <div class="cat-name">MISO · WITNESS</div>
+    <p class="speech" id="speech">Miso stares… a lie hides there</p>
+    <button id="hintBtn" class="btn btn-hint" type="button">Hint · <span id="hintsLeft">3</span></button>
+    <div class="timer-chip" id="timerChip" hidden>0:60</div>
+  </aside>
+
+  <section class="panel-wrap">
+    <div class="panel-label"><span class="dot dot-lie"></span>THE LIE</div>
+    <canvas id="panelRight" width="560" height="420" tabindex="0" aria-label="The lying copy of the room. Click a difference here or on the original."></canvas>
+  </section>
+
+  <div class="map-overlay" id="mapOverlay" hidden>
+    <div class="map-card">
+      <h2>200 rooms — up to 2,400 lies</h2>
+      <p class="map-sub">10 types × 20 seeds — Kitchen · Bedroom · Workshop · Café · Garden Shed · Library · Bathroom · Nursery · Bakery · Attic</p>
+      <div class="map-grid" id="mapGrid"></div>
+      <div class="map-legend">
+        <span><i class="sw sw-done"></i>cleared</span>
+        <span><i class="sw sw-now"></i>you are here</span>
+        <span><i class="sw sw-todo"></i>still lying</span>
+        <span class="map-modes">Lies per room: <b>5 → 7 → 10 → 12</b></span>
+      </div>
+      <button class="btn" id="mapClose" type="button">Back to the room</button>
+    </div>
+  </div>
+</main>
+
+<div class="banner" id="banner" hidden></div>
+
+<footer class="controls">
+  <div class="control-group" role="group" aria-label="Differences per room">
+    <span class="group-label">LIES</span>
+    <button class="btn mode-btn" data-mode="5" type="button">5</button>
+    <button class="btn mode-btn is-active" data-mode="7" type="button">7</button>
+    <button class="btn mode-btn" data-mode="10" type="button">10</button>
+    <button class="btn mode-btn" data-mode="12" type="button">12</button>
+  </div>
+  <div class="control-group" role="group" aria-label="Pace">
+    <button class="btn pace-btn is-active" data-pace="relax" type="button">Relax</button>
+    <button class="btn pace-btn" data-pace="blitz" type="button">Blitz 60s</button>
+  </div>
+  <div class="control-group">
+    <button class="btn" id="mapBtn" type="button">Room map</button>
+    <button class="btn" id="dailyBtn" type="button">Daily room</button>
+    <button class="btn" id="revealBtn" type="button">Reveal lies</button>
+    <button class="btn btn-next" id="nextBtn" type="button">Next room →</button>
+  </div>
+  <div class="progress-block">
+    <div class="progress-text" id="progressText">0 of 200 rooms cleared</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</footer>
+
+<div class="lie-log" id="lieLog">Tap either panel where the rooms disagree. Miso's stare points at the quadrant hiding a lie.</div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>

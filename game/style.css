@@ -1,0 +1,153 @@
+/* The Cat Saw 7 Lies — warm, big-text, thumbnail-readable UI. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: #2e211b;
+  background-image: radial-gradient(1100px 600px at 50% -10%, #4a3428 0%, #2e211b 62%);
+  color: #3d2b23;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 12px 12px 10px;
+}
+button { font: inherit; touch-action: manipulation; cursor: pointer; }
+button:focus-visible, canvas:focus-visible { outline: 4px solid #f2b134; outline-offset: 2px; }
+
+/* ---------- header ---------- */
+.topbar {
+  max-width: 1264px; margin: 0 auto 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  background: #fff7ea; border: 3px solid #3d2b23; border-radius: 18px;
+  padding: 8px 20px; box-shadow: 0 5px 0 #1d130e;
+}
+h1 { margin: 0; font-size: 37px; letter-spacing: .2px; line-height: 1.02; }
+h1 .accent { color: #c75146; }
+.subtitle { margin: 2px 0 0; font-size: 16.5px; font-weight: 700; color: #6b4a38; }
+.counter-pill {
+  text-align: center; background: #c75146; color: #fff7ea;
+  border: 3px solid #3d2b23; border-radius: 16px; padding: 4px 26px 7px;
+  box-shadow: 0 4px 0 #3d2b23; min-width: 196px;
+}
+.counter-label { display: block; font-size: 13px; font-weight: 900; letter-spacing: 2.5px; }
+.counter-value { display: block; font-size: 42px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.room-block { text-align: right; min-width: 250px; }
+.room-name { font-size: 23px; font-weight: 900; }
+.room-sub { font-size: 15.5px; font-weight: 700; color: #6b4a38; margin-top: 2px; }
+
+/* ---------- stage ---------- */
+.stage {
+  position: relative; max-width: 1264px; margin: 0 auto;
+  display: flex; gap: 10px; align-items: flex-start; justify-content: center;
+}
+.panel-wrap { flex: 0 0 auto; }
+.panel-label {
+  display: flex; align-items: center; gap: 8px;
+  color: #fff7ea; font-weight: 900; letter-spacing: 3px; font-size: 16px;
+  padding: 2px 4px 6px;
+}
+.dot { width: 15px; height: 15px; border-radius: 50%; border: 3px solid #fff7ea; display: inline-block; }
+.dot-room { background: #2a9d8f; }
+.dot-lie { background: #ef476f; }
+.panel-wrap canvas {
+  display: block; width: 560px; height: 420px; max-width: 100%;
+  border: 4px solid #17100c; border-radius: 14px; background: #f7e3c3;
+  box-shadow: 0 6px 0 rgba(0,0,0,.45); cursor: crosshair;
+}
+.panel-wrap canvas.shake { animation: shake .32s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+}
+
+/* ---------- Miso the witness cat ---------- */
+.cat-column {
+  flex: 0 0 104px; margin-top: 30px; text-align: center;
+  background: #fff7ea; border: 3px solid #3d2b23; border-radius: 16px;
+  padding: 8px 6px 10px; box-shadow: 0 5px 0 #1d130e;
+}
+.cat-name { font-size: 11.5px; font-weight: 900; letter-spacing: 1.6px; color: #c75146; margin-top: 2px; }
+.speech { font-size: 13.5px; font-weight: 700; line-height: 1.3; margin: 7px 2px 9px; min-height: 53px; }
+.timer-chip {
+  margin-top: 8px; font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums;
+  background: #3d2b23; color: #f2b134; border-radius: 10px; padding: 2px 0;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  background: #fff7ea; color: #3d2b23; border: 3px solid #3d2b23; border-radius: 12px;
+  font-weight: 900; font-size: 15.5px; padding: 8px 12px; box-shadow: 0 3px 0 #3d2b23;
+  transition: transform .08s ease, background .12s ease;
+}
+.btn:hover { background: #ffe9c4; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #3d2b23; }
+.btn.is-active { background: #2a9d8f; color: #fff; }
+.btn-hint { background: #f2b134; width: 100%; padding: 8px 4px; }
+.btn-next { background: #c75146; color: #fff7ea; }
+.btn-next:hover { background: #d9604f; }
+
+/* ---------- banner / log ---------- */
+.banner {
+  max-width: 1264px; margin: 10px auto 0; text-align: center;
+  background: #2a9d8f; color: #fff; border: 3px solid #17100c; border-radius: 14px;
+  font-size: 24px; font-weight: 900; padding: 7px 16px; box-shadow: 0 4px 0 rgba(0,0,0,.45);
+}
+.banner .stars { color: #ffd166; letter-spacing: 4px; }
+.lie-log {
+  max-width: 1264px; margin: 9px auto 0; text-align: center;
+  color: #f3e2cd; font-size: 17px; font-weight: 700; min-height: 24px;
+}
+.lie-log b { color: #f2b134; }
+
+/* ---------- footer controls ---------- */
+.controls {
+  max-width: 1264px; margin: 10px auto 0;
+  display: flex; align-items: center; gap: 13px; flex-wrap: nowrap;
+  background: #fff7ea; border: 3px solid #3d2b23; border-radius: 16px;
+  padding: 10px 16px; box-shadow: 0 5px 0 #1d130e;
+}
+.control-group { display: flex; align-items: center; gap: 7px; }
+.group-label { font-weight: 900; letter-spacing: 2px; font-size: 14px; color: #6b4a38; }
+.mode-btn { min-width: 52px; font-size: 19px; font-variant-numeric: tabular-nums; }
+.progress-block { margin-left: auto; min-width: 196px; }
+.progress-text { font-weight: 900; font-size: 15.5px; margin-bottom: 4px; text-align: right; }
+.progress-bar { height: 15px; border: 3px solid #3d2b23; border-radius: 9px; background: #ead9c2; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: repeating-linear-gradient(45deg, #2a9d8f 0 12px, #238276 12px 24px); transition: width .4s ease; }
+
+/* ---------- room map overlay ---------- */
+.map-overlay {
+  position: absolute; inset: 0; z-index: 5;
+  background: rgba(23,16,12,.72); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-overlay[hidden] { display: none; }
+.map-card {
+  background: #fff7ea; border: 4px solid #17100c; border-radius: 20px;
+  padding: 13px 30px 14px; text-align: center; box-shadow: 0 8px 0 rgba(0,0,0,.5);
+  max-width: 920px;
+}
+.map-card h2 { margin: 0; font-size: 31px; }
+.map-sub { margin: 3px 0 10px; font-weight: 700; color: #6b4a38; font-size: 16.5px; }
+.map-grid { display: grid; grid-template-columns: repeat(20, 34px); gap: 4px; justify-content: center; }
+.map-cell {
+  width: 34px; height: 24px; border-radius: 8px; border: 2.5px solid #3d2b23;
+  background: #ead9c2; font-size: 12px; font-weight: 900; color: #6b4a38;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.map-cell.done { background: #2a9d8f; color: #fff; }
+.map-cell.now { background: #f2b134; color: #3d2b23; outline: 3px solid #c75146; }
+.map-legend { display: flex; gap: 22px; justify-content: center; align-items: center; margin: 10px 0; font-weight: 800; font-size: 16px; flex-wrap: wrap; }
+.sw { display: inline-block; width: 17px; height: 17px; border-radius: 5px; border: 2.5px solid #3d2b23; vertical-align: -3px; margin-right: 6px; }
+.sw-done { background: #2a9d8f; } .sw-now { background: #f2b134; } .sw-todo { background: #ead9c2; }
+
+@media (max-width: 900px) {
+  .stage { flex-wrap: wrap; }
+  .panel-wrap canvas { width: min(560px, 94vw); height: auto; }
+  .topbar { flex-wrap: wrap; }
+  .room-block { text-align: left; }
+  h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-wrap canvas.shake { animation: none; }
+  .btn, .progress-fill { transition: none; }
+}
